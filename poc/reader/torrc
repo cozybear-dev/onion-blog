@@ -1,0 +1,16 @@
+%include /etc/poc/tornet/client.conf
+
+User debian-tor
+DataDirectory /run/reader/tor-data
+Log notice file /run/reader/tor.log
+AvoidDiskWrites 1
+
+SocksPort 127.0.0.1:9050 IsolateSOCKSAuth
+SocksPort 127.0.0.1:9051 IsolateSOCKSAuth
+SocksPort 127.0.0.1:9052 IsolateSOCKSAuth
+SocksPort 127.0.0.1:9053 IsolateSOCKSAuth
+
+ControlPort 127.0.0.1:9059
+CookieAuthentication 1
+CookieAuthFile /run/reader/tor.authcookie
+CookieAuthFileGroupReadable 1

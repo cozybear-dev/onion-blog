@@ -1,0 +1,75 @@
+{
+  "data": {
+    "absent_violations": [],
+    "allowed_findings": [
+      {
+        "detail": "matched '-----BEGIN OPENSSH PRIVATE KEY-----'",
+        "kind": "pem-private-key",
+        "path": "etc/ssh/ssh_host_ed25519_key"
+      },
+      {
+        "detail": "disallowed name: hs_ed25519_secret_key",
+        "kind": "secret-filename",
+        "path": "var/lib/poc/admin-onion/hs_ed25519_secret_key"
+      },
+      {
+        "detail": "matched '== ed25519v1-secret: type0 =='",
+        "kind": "tor-hs-secret",
+        "path": "var/lib/poc/admin-onion/hs_ed25519_secret_key"
+      },
+      {
+        "detail": "disallowed name: hs_ed25519_secret_key",
+        "kind": "secret-filename",
+        "path": "var/lib/poc/health-onion/hs_ed25519_secret_key"
+      },
+      {
+        "detail": "matched '== ed25519v1-secret: type0 =='",
+        "kind": "tor-hs-secret",
+        "path": "var/lib/poc/health-onion/hs_ed25519_secret_key"
+      },
+      {
+        "detail": "matched '-----BEGIN OPENSSH PRIVATE KEY-----'",
+        "kind": "pem-private-key",
+        "path": "var/lib/poc/tor-admin/ssh_host_ed25519_key"
+      }
+    ],
+    "allowed_findings_count": 6,
+    "baseline": {
+      "attempts": 50,
+      "median_s": 0.3673832769272849,
+      "p90_s": 0.6748348681838254,
+      "success_rate": 1.0,
+      "successes": 50
+    },
+    "container_id": "f136443157d939c9b1755a3bf31dd225333291e1dbc15264ecd76810f4a4ad21",
+    "diff_counts": {
+      "ac_entries": 32,
+      "extracted_diff_files": 16,
+      "extracted_persist_files": 49,
+      "skipped_dirs_or_special": 16,
+      "total_diff_entries": 32
+    },
+    "disallowed_findings": [],
+    "master_address": "bogtodmnoc25uxkvywtwqzmu3vlbwcnb4xadbjehaw7wwxz63wqu75yd.onion",
+    "measure_elapsed_s": 6.1,
+    "restore": {
+      "register_output": "{\"balancer\": \"balancer\", \"instances\": {\"front1\": \"p4kj6ol7mraucwavpq5r57rrgjtc7rkav55ho4g4hi4skgi7gdb2xeyd.onion\", \"front2\": \"k4odaoxeixk72muobgkchtvzvjdwapb5arldrgg2widia7fsulgctlqd.onion\", \"front3\": \"vnvipxxmapr53x5v7ud23rjvslnrrb2npbcypktv5e2c2pxwnjqoszid.onion\", \"front4\": \"k4lhieq3tuevxaddmv4vnlif4uqhx3gr35rfiuwqy76ypnwnnnixfhyd.onion\"}, \"update\": {\"dropped_remaining\": 0, \"restarted_onionbalance\": true}}"
+    },
+    "restored": true,
+    "scanned_files_count": 65,
+    "summary": {
+      "attempts": 50,
+      "median_s": 0.39963632449507713,
+      "p90_s": 0.5369016211363489,
+      "success_rate": 1.0,
+      "successes": 50
+    },
+    "var_log_diff_files": [],
+    "var_log_violations": []
+  },
+  "error": null,
+  "finished": "2026-12-02T09:13:06Z",
+  "name": "s4_seizure",
+  "passed": true,
+  "started": "2026-12-02T09:12:06Z"
+}

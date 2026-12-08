@@ -1,0 +1,17 @@
+{
+  "data": {
+    "part_a_addr": "k4odaoxeixk72muobgkchtvzvjdwapb5arldrgg2widia7fsulgctlqd.onion",
+    "part_a_reason": "DROP_SELF_REPORTED_MISMATCH",
+    "part_a_rogue_intros": 6,
+    "part_a_s": 194.9,
+    "part_b_addr": "rjn4x3w7nqli6tlrrr3snbsvv3gethr77pqgd32xl7iemfsxzrpg7aad.onion",
+    "part_b_reason": "DROP_UNREPORTED_INTRO_POINTS",
+    "part_b_rogue_intros": 3,
+    "part_b_s": 41.09
+  },
+  "error": null,
+  "finished": "2026-12-02T09:55:57Z",
+  "name": "s5_stolen_key",
+  "passed": true,
+  "started": "2026-12-02T09:49:56Z"
+}

@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article>
+  <h2>{{ .Title }}</h2>
+  {{ if not .Date.IsZero }}
+  <p><time datetime="{{ .Date.UTC.Format "2006-01-02" }}">{{ .Date.UTC.Format "2006-01-02" }}</time></p>
+  {{ end }}
+  <div>
+    {{ .Content }}
+  </div>
+  {{ if eq .Section "posts" }}
+  <footer>
+    <p>
+      Source: <a href="{{ .RelPermalink }}source.md">source.md</a>
+      | Signature: <a href="{{ .RelPermalink }}source.md.asc">source.md.asc</a>
+    </p>
+  </footer>
+  {{ end }}
+</article>
+{{ end }}

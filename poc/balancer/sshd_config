@@ -1,0 +1,25 @@
+Port 22
+AddressFamily inet
+ListenAddress 127.0.0.1
+
+HostKey /var/lib/poc/ssh/ssh_host_ed25519_key
+
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+PermitRootLogin no
+AllowUsers ops
+
+UsePAM no
+PermitEmptyPasswords no
+DisableForwarding yes
+X11Forwarding no
+AllowTcpForwarding no
+PidFile /run/sshd/sshd.pid
+
+Match User ops
+    AuthorizedKeysFile /var/lib/poc/ssh/admin.pub
+    ForceCommand /usr/local/sbin/onion-ops-cmd
+    DisableForwarding yes
+    AllowTcpForwarding no
+    X11Forwarding no

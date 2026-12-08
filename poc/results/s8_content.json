@@ -1,0 +1,69 @@
+{
+  "data": {
+    "containment": {
+      "front1_admin_or_auth_files": [],
+      "front1_allowed_secret_findings": 5,
+      "front1_to_front2_admin_probe": {
+        "bootstrapped": true,
+        "returncode": 1,
+        "stderr": "nc: connection failed, SOCKSv5 error: General SOCKS server failure",
+        "target": "hqgobhawt62ntlyeyccwnllbibjjhk2hg4dhvtdwyso7bubuma366bqd.onion"
+      },
+      "front1_unexpected_secret_findings": []
+    },
+    "marker": "POC_VERSION_MARKER_2",
+    "new_version": 2,
+    "old_version": 1,
+    "post_slot": {
+      "has_marker": {
+        "front1": true,
+        "front2": true,
+        "front3": true,
+        "front4": true
+      },
+      "versions": {
+        "front1": 2,
+        "front2": 2,
+        "front3": 2,
+        "front4": 2
+      }
+    },
+    "pre_slot": {
+      "has_marker": {
+        "front1": false,
+        "front2": false,
+        "front3": false,
+        "front4": false
+      },
+      "versions": {
+        "front1": 1,
+        "front2": 1,
+        "front3": 1,
+        "front4": 1
+      }
+    },
+    "rejected_uploads": {
+      "rollback": {
+        "reason": "rollback rejected: version 1 <= current version 2",
+        "version": 1
+      },
+      "tampered": {
+        "reason": "signature verification failed: gpgv: Signature made Wed Dec  2 08:50:35 2026 UTC\ngpgv:                using EDDSA key E7298971093B7865D7F57F93EEA732355B5BC616\ngpgv: BAD signature from \"PoC Content <content@invalid>\"",
+        "version": 13
+      },
+      "unsigned": {
+        "reason": "unsigned bundle: missing signature file",
+        "version": 12
+      },
+      "untrusted_key": {
+        "reason": "signature verification failed: gpgv: Signature made Wed Dec  2 08:50:35 2026 UTC\ngpgv:                using EDDSA key 4B436BF773F9D2A7A60E451F9CA56E494817E91D\ngpgv: Can't check signature: No public key",
+        "version": 14
+      }
+    }
+  },
+  "error": null,
+  "finished": "2026-12-02T08:50:49Z",
+  "name": "s8_content",
+  "passed": true,
+  "started": "2026-12-02T08:43:21Z"
+}

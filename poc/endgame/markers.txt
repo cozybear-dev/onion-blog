@@ -1,0 +1,2 @@
+queue: You have been placed in a queue, awaiting forwarding to the platform.
+captcha: <title>DDOS Protection</title>

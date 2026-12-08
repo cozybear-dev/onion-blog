@@ -1,0 +1,6 @@
+ARG BASE_IMAGE=poc-front
+FROM ${BASE_IMAGE}
+
+# Copy static obfs4proxy binary from already-built egress image (zero clearnet/apt fetches).
+COPY --from=egress-egress:latest /usr/bin/obfs4proxy /usr/bin/obfs4proxy
+RUN ln -sf /usr/bin/obfs4proxy /usr/bin/lyrebird && chmod 0755 /usr/bin/obfs4proxy

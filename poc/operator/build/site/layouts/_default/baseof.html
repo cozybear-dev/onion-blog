@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
+</head>
+<body>
+  <header>
+    <h1><a href="/">{{ .Site.Title }}</a></h1>
+    <nav>
+      <a href="/">Home</a>
+      | <a href="/posts/">Posts</a>
+      | <a href="/verify/">Verify</a>
+      | <a href="/keys/identity.asc">Identity Key</a>
+      | <a href="/keys/content.asc">Content Key</a>
+      | <a href="/address.txt.asc">Address Statement</a>
+    </nav>
+  </header>
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+</body>
+</html>

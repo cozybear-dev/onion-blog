@@ -1,0 +1,37 @@
+# Installed package versions (dpkg-query -W)
+
+[poc-balancer]
+tor	0.4.9.15-0+deb13u1
+onionbalance	0.2.4-0.2
+
+[poc-base]
+tor	0.4.9.15-0+deb13u1
+
+[poc-base: tor --list-modules]
+relay: yes
+dirauth: yes
+dircache: yes
+pow: yes
+
+[poc-front]
+tor	0.4.9.15-0+deb13u1
+
+[poc-op-admin]
+tor	0.4.9.15-0+deb13u1
+
+[poc-op-build]
+tor	0.4.9.15-0+deb13u1
+hugo	0.131.0-1
+
+[poc-op-sign]
+tor	0.4.9.15-0+deb13u1
+
+[poc-op-vault]
+tor	0.4.9.15-0+deb13u1
+onionbalance	0.2.4-0.2
+
+[poc-reader]
+tor	0.4.9.15-0+deb13u1
+
+[poc-tornet]
+tor	0.4.9.15-0+deb13u1

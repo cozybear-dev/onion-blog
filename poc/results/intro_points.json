@@ -1,0 +1,17 @@
+{
+  "master_address": "bogtodmnoc25uxkvywtwqzmu3vlbwcnb4xadbjehaw7wwxz63wqu75yd.onion",
+  "total_intro_points": 8,
+  "per_front_counts": {
+    "front1": 2,
+    "front2": 2,
+    "front3": 2,
+    "front4": 2
+  },
+  "per_front_own_counts": {
+    "front1": 3,
+    "front2": 3,
+    "front3": 3,
+    "front4": 3
+  },
+  "recorded_at": "2026-12-02T00:41:27Z"
+}

@@ -1,0 +1,42 @@
+{
+  "data": {
+    "clean_build": {
+      "bundle_members": 18,
+      "mismatched_mtimes": [],
+      "sde": 1767225600,
+      "secret_findings": [],
+      "site_leaks": []
+    },
+    "planted_hs_secret_key": {
+      "host_publish": {
+        "returncode": 2,
+        "stderr": "secret-filename: static/backup/hs_ed25519_secret_key: disallowed name: hs_ed25519_secret_key\ntor-hs-secret: static/backup/hs_ed25519_secret_key: matched '== ed25519v1-secret: type0 =='",
+        "stdout": ""
+      },
+      "op_build": {
+        "out_exists": false,
+        "returncode": 2,
+        "stderr": "secret-filename: static/backup/hs_ed25519_secret_key: disallowed name: hs_ed25519_secret_key\ntor-hs-secret: static/backup/hs_ed25519_secret_key: matched '== ed25519v1-secret: type0 =='",
+        "stdout": ""
+      }
+    },
+    "planted_pem_post": {
+      "host_publish": {
+        "returncode": 2,
+        "stderr": "pem-private-key: content/posts/leaked-test.md: matched '-----BEGIN PRIVATE KEY-----'",
+        "stdout": ""
+      },
+      "op_build": {
+        "out_exists": false,
+        "returncode": 2,
+        "stderr": "pem-private-key: content/posts/leaked-test.md: matched '-----BEGIN PRIVATE KEY-----'",
+        "stdout": ""
+      }
+    }
+  },
+  "error": null,
+  "finished": "2026-12-02T11:46:45Z",
+  "name": "s9_leaks",
+  "passed": true,
+  "started": "2026-12-02T11:46:44Z"
+}

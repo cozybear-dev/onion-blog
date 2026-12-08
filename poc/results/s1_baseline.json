@@ -1,0 +1,31 @@
+{
+  "data": {
+    "index_bytes": 889,
+    "intro_points_by_front": {
+      "front1": 2,
+      "front2": 2,
+      "front3": 2,
+      "front4": 2
+    },
+    "intro_points_total": 8,
+    "master_address": "bogtodmnoc25uxkvywtwqzmu3vlbwcnb4xadbjehaw7wwxz63wqu75yd.onion",
+    "own_intro_points_by_front": {
+      "front1": 3,
+      "front2": 3,
+      "front3": 3,
+      "front4": 3
+    },
+    "summary": {
+      "attempts": 50,
+      "median_s": 0.3673832769272849,
+      "p90_s": 0.6748348681838254,
+      "success_rate": 1.0,
+      "successes": 50
+    }
+  },
+  "error": null,
+  "finished": "2026-12-02T08:51:01Z",
+  "name": "s1_baseline",
+  "passed": true,
+  "started": "2026-12-02T08:50:49Z"
+}

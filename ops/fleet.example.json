@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "mode": "qubes",
+  "policy": {
+    "intro_dos": true,
+    "pow_queue": false,
+    "vanguards": true,
+    "slot_seconds": 86400,
+    "admin_timeout_s": 1800
+  },
+  "balancer": {
+    "name": "balancer",
+    "admin_onion": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.onion",
+    "ssh_host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIReplaceWithRealBalancerHostKey"
+  },
+  "fronts": [
+    {
+      "name": "front1",
+      "admin_onion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.onion",
+      "health_onion": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc.onion",
+      "ssh_host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIReplaceWithRealFront1HostKey"
+    },
+    {
+      "name": "front2",
+      "admin_onion": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddd.onion",
+      "health_onion": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.onion",
+      "ssh_host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIReplaceWithRealFront2HostKey"
+    },
+    {
+      "name": "front3",
+      "admin_onion": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffff.onion",
+      "health_onion": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggg.onion",
+      "ssh_host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIReplaceWithRealFront3HostKey"
+    },
+    {
+      "name": "front4",
+      "admin_onion": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh.onion",
+      "health_onion": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii.onion",
+      "ssh_host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIReplaceWithRealFront4HostKey"
+    }
+  ]
+}

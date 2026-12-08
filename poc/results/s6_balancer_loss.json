@@ -1,0 +1,77 @@
+{
+  "data": {
+    "baseline": {
+      "attempts": 50,
+      "median_s": 0.3673832769272849,
+      "p90_s": 0.6748348681838254,
+      "success_rate": 1.0,
+      "successes": 50
+    },
+    "master_address": "bogtodmnoc25uxkvywtwqzmu3vlbwcnb4xadbjehaw7wwxz63wqu75yd.onion",
+    "observed_republish_s": 30.0,
+    "planned_reboot": {
+      "reprovision_rc": 0,
+      "reprovision_stderr": "",
+      "reprovision_stdout": "{\"key\": \"master\", \"onionbalance\": \"started\", \"target\": \"balancer\"}",
+      "summary": {
+        "attempts": 20,
+        "median_s": 0.39007985504576936,
+        "p90_s": 0.5679971954436043,
+        "success_rate": 1.0,
+        "successes": 20
+      }
+    },
+    "republish_intervals_s": [
+      30.0
+    ],
+    "republish_measure": {
+      "intervals_s": [
+        30.0
+      ],
+      "master": "bogtodmnoc25uxkvywtwqzmu3vlbwcnb4xadbjehaw7wwxz63wqu75yd.onion",
+      "max_interval_s": 30.0,
+      "observations": [
+        {
+          "revision_counter": 21658695,
+          "t": 0.241
+        },
+        {
+          "revision_counter": 22594393,
+          "t": 25.269
+        },
+        {
+          "revision_counter": 23403015,
+          "t": 55.265
+        }
+      ],
+      "observed_republish_s": 30.0,
+      "republish_timeout_s": 90
+    },
+    "republish_timeout_s": 90,
+    "unplanned_kill": {
+      "balancer_status": "compromised",
+      "cached_summary": {
+        "attempts": 10,
+        "median_s": 0.3291248279856518,
+        "p90_s": 0.49405013630166644,
+        "success_rate": 1.0,
+        "successes": 10
+      },
+      "reprovision_refuse_output": "balancer marked compromised; run move_address.py",
+      "reprovision_refuse_rc": 3,
+      "watch_elapsed_s": 90.7,
+      "watch_output": "LOSS: master descriptor not republished",
+      "watch_rc": 3
+    },
+    "window_expiry": {
+      "rc": 4,
+      "stderr": "no planned reboot in progress; unplanned loss = compromised",
+      "stdout": ""
+    }
+  },
+  "error": null,
+  "finished": "2026-12-02T10:08:20Z",
+  "name": "s6_balancer_loss",
+  "passed": true,
+  "started": "2026-12-02T10:03:07Z"
+}

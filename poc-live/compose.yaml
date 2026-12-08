@@ -1,0 +1,199 @@
+name: poc-live
+
+# Live public-Tor PoC (bridge-only, internal-network isolated, throwaway keys, NO flood containers).
+# All blog/operator/reader containers sit strictly on `live-net` (internal: true -> ZERO clearnet route).
+# Only `live-gw` bridges `live-net` and `live-egress`, forwarding dedicated TCP ports exclusively
+# to the obfs4 bridge endpoints in ~/.local/share/onion-poc/bridges.conf (Audit N10).
+
+x-live-front: &live-front
+  image: poc-live-front
+  build:
+    context: .
+    dockerfile: Dockerfile.overlay
+    args:
+      BASE_IMAGE: poc-front
+  depends_on:
+    - live-gw
+  cpus: 2
+  mem_limit: 4g
+  networks:
+    - live-net
+  tmpfs:
+    - /run/onion:size=256m
+  environment:
+    INTRO_DOS: "${INTRO_DOS:-1}"
+    POW_QUEUE: "${POW_QUEUE:-0}"
+    VANGUARDS: "${VANGUARDS:-1}"
+    ENDGAME_FILTER: "on"
+  restart: unless-stopped
+
+x-live-balancer: &live-balancer
+  image: poc-live-balancer
+  build:
+    context: .
+    dockerfile: Dockerfile.overlay
+    args:
+      BASE_IMAGE: poc-balancer
+  depends_on:
+    - live-gw
+  cpus: 1
+  mem_limit: 2g
+  networks:
+    - live-net
+  tmpfs:
+    - /run/ob:size=64m
+  restart: unless-stopped
+
+services:
+  # Strict bridge-only TCP forwarder: the ONLY container with external egress (N10).
+  live-gw:
+    image: poc-base
+    command: ["python3", "/opt/gw/bridge_gw.py"]
+    environment:
+      GW_INTERNAL_IP: "172.31.99.2"
+      GW_BASE_PORT: "10001"
+    networks:
+      live-net:
+        ipv4_address: 172.31.99.2
+      live-egress: {}
+    volumes:
+      - ./bridge_gw.py:/opt/gw/bridge_gw.py:ro
+      - "${HOME}/.local/share/onion-poc/bridges.conf:/etc/tor/bridges.conf:ro"
+      - live-gw-cfg:/run/gw
+    restart: unless-stopped
+
+  front1:
+    <<: *live-front
+    volumes:
+      - ./config/tor-bridges.conf:/etc/poc/tornet/client.conf:ro
+      - live-gw-cfg:/run/gw:ro
+      - ./config/vanguards.conf:/etc/poc/front/vanguards.conf:ro
+      - live-front1-persist:/var/lib/poc
+
+  front2:
+    <<: *live-front
+    volumes:
+      - ./config/tor-bridges.conf:/etc/poc/tornet/client.conf:ro
+      - live-gw-cfg:/run/gw:ro
+      - ./config/vanguards.conf:/etc/poc/front/vanguards.conf:ro
+      - live-front2-persist:/var/lib/poc
+
+  front3:
+    <<: *live-front
+    volumes:
+      - ./config/tor-bridges.conf:/etc/poc/tornet/client.conf:ro
+      - live-gw-cfg:/run/gw:ro
+      - ./config/vanguards.conf:/etc/poc/front/vanguards.conf:ro
+      - live-front3-persist:/var/lib/poc
+
+  front4:
+    <<: *live-front
+    volumes:
+      - ./config/tor-bridges.conf:/etc/poc/tornet/client.conf:ro
+      - live-gw-cfg:/run/gw:ro
+      - ./config/vanguards.conf:/etc/poc/front/vanguards.conf:ro
+      - live-front4-persist:/var/lib/poc
+
+  balancer:
+    <<: *live-balancer
+    volumes:
+      - ./config/tor-bridges.conf:/etc/poc/tornet/client.conf:ro
+      - live-gw-cfg:/run/gw:ro
+      - ./config/balancer-supervisord.conf:/etc/poc/balancer/supervisord.conf:ro
+      - live-balancer-persist:/var/lib/poc
+
+  balancer-b:
+    <<: *live-balancer
+    profiles: ["move"]
+    volumes:
+      - ./config/tor-bridges.conf:/etc/poc/tornet/client.conf:ro
+      - live-gw-cfg:/run/gw:ro
+      - ./config/balancer-supervisord.conf:/etc/poc/balancer/supervisord.conf:ro
+      - live-balancer-b-persist:/var/lib/poc
+
+  # Air-gapped operator compartments (identical isolation to production Qubes VMs)
+  op-build:
+    image: poc-op-build
+    network_mode: none
+    volumes:
+      - live-opbuild-work:/work
+    command: ["sleep", "infinity"]
+    restart: unless-stopped
+
+  op-sign:
+    image: poc-op-sign
+    network_mode: none
+    volumes:
+      - live-opsign-home:/home/op
+    command: ["sleep", "infinity"]
+    restart: unless-stopped
+
+  op-vault:
+    image: poc-op-vault
+    network_mode: none
+    volumes:
+      - live-opvault-home:/home/op
+    command: ["sleep", "infinity"]
+    restart: unless-stopped
+
+  op-admin:
+    image: poc-live-op-admin
+    build:
+      context: .
+      dockerfile: Dockerfile.overlay
+      args:
+        BASE_IMAGE: poc-op-admin
+    depends_on:
+      - live-gw
+    networks:
+      - live-net
+    tmpfs:
+      - /run/op-admin
+    volumes:
+      - ./config/tor-bridges.conf:/etc/poc/tornet/client.conf:ro
+      - live-gw-cfg:/run/gw:ro
+      - live-opadmin-home:/home/op
+    restart: unless-stopped
+
+  reader:
+    image: poc-live-reader
+    build:
+      context: .
+      dockerfile: Dockerfile.overlay
+      args:
+        BASE_IMAGE: poc-reader
+    depends_on:
+      - live-gw
+    networks:
+      - live-net
+    tmpfs:
+      - /run/reader
+    volumes:
+      - ./config/tor-bridges.conf:/etc/poc/tornet/client.conf:ro
+      - live-gw-cfg:/run/gw:ro
+      - live-reader-home:/home/reader
+    restart: unless-stopped
+
+volumes:
+  live-gw-cfg:
+  live-front1-persist:
+  live-front2-persist:
+  live-front3-persist:
+  live-front4-persist:
+  live-balancer-persist:
+  live-balancer-b-persist:
+  live-opbuild-work:
+  live-opsign-home:
+  live-opvault-home:
+  live-opadmin-home:
+  live-reader-home:
+
+networks:
+  live-net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.31.99.0/24
+  live-egress:
+    driver: bridge

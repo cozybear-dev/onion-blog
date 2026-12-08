@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section>
+  <h2>{{ .Title }}</h2>
+  {{ .Content }}
+  {{ $pages := .Pages }}
+  {{ if .IsHome }}
+    {{ $pages = where .Site.RegularPages "Section" "posts" }}
+  {{ end }}
+  <ul>
+    {{ range $pages }}
+    <li>
+      <time datetime="{{ .Date.UTC.Format "2006-01-02" }}">{{ .Date.UTC.Format "2006-01-02" }}</time>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

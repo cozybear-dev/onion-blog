@@ -1,0 +1,309 @@
+name: poc
+
+x-tornet-build: &tornet-build
+  context: .
+  dockerfile: tornet/Dockerfile
+  network: host
+
+x-balancer-base: &balancer-base
+  image: poc-balancer
+  build:
+    context: .
+    dockerfile: balancer/Dockerfile
+    network: host
+  cpus: 1
+  mem_limit: 2g
+  networks:
+    - tornet
+  tmpfs:
+    - /run/ob:size=64m
+  depends_on:
+    - auth1
+    - auth2
+    - auth3
+  restart: unless-stopped
+
+x-front-base: &front-base
+  image: poc-${FRONT_TARGET:-front}
+  build:
+    context: .
+    dockerfile: front/Dockerfile
+    target: ${FRONT_TARGET:-front}
+    network: host
+  cpus: 2
+  mem_limit: 4g
+  networks:
+    - tornet
+  tmpfs:
+    - /run/onion:size=256m
+  environment:
+    INTRO_DOS: "${INTRO_DOS:-1}"
+    POW_QUEUE: "${POW_QUEUE:-0}"
+    VANGUARDS: "${VANGUARDS:-1}"
+    ENDGAME_FILTER: "${ENDGAME_FILTER:-on}"
+  depends_on:
+    - auth1
+    - auth2
+    - auth3
+  restart: unless-stopped
+
+networks:
+  tornet:
+    name: poc_tornet
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.0.0/16
+
+volumes:
+  tornet-conf:
+    name: poc_tornet-conf
+  balancer-persist:
+    name: poc_balancer-persist
+  balancer-b-persist:
+    name: poc_balancer-b-persist
+  front1-persist:
+    name: poc_front1-persist
+  front2-persist:
+    name: poc_front2-persist
+  front3-persist:
+    name: poc_front3-persist
+  front4-persist:
+    name: poc_front4-persist
+  opbuild-work:
+    name: poc_opbuild-work
+  opsign-home:
+    name: poc_opsign-home
+  opadmin-home:
+    name: poc_opadmin-home
+  opvault-home:
+    name: poc_opvault-home
+  reader-home:
+    name: poc_reader-home
+
+services:
+  libtest:
+    image: poc-base
+    build:
+      context: .
+      dockerfile: images/base/Dockerfile
+      network: host
+    volumes:
+      - ./lib:/opt/pocblog:ro
+    network_mode: none
+
+  tornet-probe:
+    image: poc-base
+    profiles: ["probe"]
+    networks:
+      - tornet
+    command: ["sleep", "infinity"]
+
+  tornet-init:
+    image: poc-tornet
+    build: *tornet-build
+    command: ["python3", "/opt/tornet/init.py"]
+    volumes:
+      - tornet-conf:/etc/poc/tornet
+    networks:
+      - tornet
+    restart: "no"
+
+  auth1:
+    image: poc-tornet
+    build: *tornet-build
+    environment:
+      ROLE: authority
+      TOR_NICKNAME: auth1
+      TOR_ADDRESS: 172.30.0.11
+    volumes:
+      - tornet-conf:/etc/poc/tornet:ro
+    networks:
+      tornet:
+        ipv4_address: 172.30.0.11
+    depends_on:
+      tornet-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  auth2:
+    image: poc-tornet
+    build: *tornet-build
+    environment:
+      ROLE: authority
+      TOR_NICKNAME: auth2
+      TOR_ADDRESS: 172.30.0.12
+    volumes:
+      - tornet-conf:/etc/poc/tornet:ro
+    networks:
+      tornet:
+        ipv4_address: 172.30.0.12
+    depends_on:
+      tornet-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  auth3:
+    image: poc-tornet
+    build: *tornet-build
+    environment:
+      ROLE: authority
+      TOR_NICKNAME: auth3
+      TOR_ADDRESS: 172.30.0.13
+    volumes:
+      - tornet-conf:/etc/poc/tornet:ro
+    networks:
+      tornet:
+        ipv4_address: 172.30.0.13
+    depends_on:
+      tornet-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  relay:
+    image: poc-tornet
+    build: *tornet-build
+    environment:
+      ROLE: relay
+    deploy:
+      replicas: 15
+    volumes:
+      - tornet-conf:/etc/poc/tornet:ro
+    networks:
+      - tornet
+    depends_on:
+      - auth1
+      - auth2
+      - auth3
+    restart: unless-stopped
+
+  balancer:
+    <<: *balancer-base
+    volumes:
+      - balancer-persist:/var/lib/poc
+      - tornet-conf:/etc/poc/tornet:ro
+
+  balancer-b:
+    <<: *balancer-base
+    profiles: ["move"]
+    volumes:
+      - balancer-b-persist:/var/lib/poc
+      - tornet-conf:/etc/poc/tornet:ro
+
+  front1:
+    <<: *front-base
+    volumes:
+      - front1-persist:/var/lib/poc
+      - tornet-conf:/etc/poc/tornet:ro
+
+  front2:
+    <<: *front-base
+    volumes:
+      - front2-persist:/var/lib/poc
+      - tornet-conf:/etc/poc/tornet:ro
+
+  front3:
+    <<: *front-base
+    volumes:
+      - front3-persist:/var/lib/poc
+      - tornet-conf:/etc/poc/tornet:ro
+
+  front4:
+    <<: *front-base
+    volumes:
+      - front4-persist:/var/lib/poc
+      - tornet-conf:/etc/poc/tornet:ro
+
+  op-build:
+    image: poc-op-build
+    build:
+      context: .
+      dockerfile: operator/build/Dockerfile
+      network: host
+    network_mode: none
+    volumes:
+      - opbuild-work:/work
+    command: ["sleep", "infinity"]
+
+  op-sign:
+    image: poc-op-sign
+    build:
+      context: .
+      dockerfile: operator/sign/Dockerfile
+      network: host
+    network_mode: none
+    volumes:
+      - opsign-home:/home/op
+    command: ["sleep", "infinity"]
+
+  op-admin:
+    image: poc-op-admin
+    build:
+      context: .
+      dockerfile: operator/admin/Dockerfile
+      network: host
+    networks:
+      - tornet
+    tmpfs:
+      - /run/op-admin
+    volumes:
+      - opadmin-home:/home/op
+      - tornet-conf:/etc/poc/tornet:ro
+    depends_on:
+      - auth1
+      - auth2
+      - auth3
+    restart: unless-stopped
+
+  op-vault:
+    image: poc-op-vault
+    build:
+      context: .
+      dockerfile: operator/vault/Dockerfile
+      network: host
+    network_mode: none
+    volumes:
+      - opvault-home:/home/op
+    command: ["sleep", "infinity"]
+
+  reader:
+    image: poc-reader
+    build:
+      context: .
+      dockerfile: reader/Dockerfile
+      network: host
+    networks:
+      - tornet
+    tmpfs:
+      - /run/reader
+    volumes:
+      - reader-home:/home/reader
+      - tornet-conf:/etc/poc/tornet:ro
+    depends_on:
+      - auth1
+      - auth2
+      - auth3
+    restart: unless-stopped
+
+  rogue:
+    profiles: ["rogue"]
+    image: poc-rogue
+    build:
+      context: .
+      dockerfile: rogue/Dockerfile
+      network: host
+    networks:
+      - tornet
+    tmpfs:
+      - /run/onion
+      - /run/ob
+    environment:
+      ROGUE_MODE: "${ROGUE_MODE:-front-clone}"
+    volumes:
+      - tornet-conf:/etc/poc/tornet:ro
+    depends_on:
+      - auth1
+      - auth2
+      - auth3
+    restart: "no"

@@ -1,0 +1,22 @@
+%include /etc/poc/tornet/client.conf
+DataDirectory /var/lib/tor
+User debian-tor
+Nickname {nickname}
+ContactInfo auth@poc.invalid
+AuthoritativeDirectory 1
+V3AuthoritativeDirectory 1
+ORPort 5000
+DirPort 7000
+SocksPort 0
+Address {address}
+ExitRelay 0
+AssumeReachable 1
+AuthDirMaxServersPerAddr 0
+TestingDirAuthVoteGuard *
+TestingDirAuthVoteHSDir *
+V3AuthVotingInterval 20 seconds
+V3AuthVoteDelay 4 seconds
+V3AuthDistDelay 4 seconds
+BandwidthRate 100 MB
+BandwidthBurst 200 MB
+Log notice stdout

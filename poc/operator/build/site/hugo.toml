@@ -1,0 +1,7 @@
+baseURL = "/"
+languageCode = "en"
+title = "PoC Site"
+timeZone = "UTC"
+disableHugoGeneratorInject = true
+enableGitInfo = false
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]

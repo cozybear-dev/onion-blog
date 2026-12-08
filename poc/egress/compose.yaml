@@ -1,0 +1,24 @@
+services:
+  egress:
+    container_name: egress
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - "${HOME}/.local/share/onion-poc/bridges.conf:/etc/tor/bridges.conf:ro"
+      - "egress-tor-data:/var/lib/tor"
+    ports:
+      - "127.0.0.1:9050:9050"
+    networks:
+      - egress-net
+    restart: unless-stopped
+
+volumes:
+  egress-tor-data:
+
+networks:
+  egress-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.29.0.0/24

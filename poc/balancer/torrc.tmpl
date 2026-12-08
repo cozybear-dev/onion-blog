@@ -1,0 +1,16 @@
+%include /etc/poc/tornet/client.conf
+
+User debian-tor
+DataDirectory /var/lib/poc/tor-data
+Log notice file /run/ob/tor.log
+
+SocksPort 127.0.0.1:9050
+ControlPort 127.0.0.1:9051
+CookieAuthentication 1
+CookieAuthFile /run/ob/tor-auth/tor.control.authcookie
+CookieAuthFileGroupReadable 0
+
+ClientOnionAuthDir /var/lib/poc/health-client-auth
+
+HiddenServiceDir /var/lib/poc/admin-onion
+HiddenServicePort 22 127.0.0.1:22

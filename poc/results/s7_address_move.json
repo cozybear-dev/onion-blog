@@ -1,0 +1,22 @@
+{
+  "data": {
+    "move_summary": {
+      "balancer": "balancer-b",
+      "new_backup": "vetdm2at42fzk7b4elptqyhxt463mkwqr6s2hmwaszpxa5yndw4nfzyd.onion",
+      "new_master": "svnd7pyte2ioofnaifelqgnt5iihb3zkjivsexgxrgqxcddmcambx2yd.onion",
+      "old_master": "x2nmnuwg5efgdl5qq3lajzfn7cvgvx2fn56zkh2sbf7g2r6xwk2aczad.onion",
+      "version": 1
+    },
+    "old_master": "x2nmnuwg5efgdl5qq3lajzfn7cvgvx2fn56zkh2sbf7g2r6xwk2aczad.onion",
+    "refusal_without_confirmed": {
+      "rc": 2,
+      "stderr": "refusing to move address without --confirmed",
+      "stdout": ""
+    }
+  },
+  "error": "new master svnd7pyte2ioofnaifelqgnt5iihb3zkjivsexgxrgqxcddmcambx2yd.onion did not include intro points from all 4 fronts: by_front={} total=0",
+  "finished": "2026-12-02T12:13:30Z",
+  "name": "s7_address_move",
+  "passed": false,
+  "started": "2026-12-02T12:04:21Z"
+}

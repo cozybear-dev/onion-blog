@@ -1,0 +1,9 @@
+User debian-tor
+DataDirectory /var/lib/tor
+UseBridges 1
+ClientUseIPv6 0
+ClientTransportPlugin obfs4 exec /usr/bin/lyrebird
+%include /etc/tor/bridges.conf
+SocksPort 0.0.0.0:9050
+SocksPolicy accept 172.16.0.0/12, reject *
+Log notice stdout

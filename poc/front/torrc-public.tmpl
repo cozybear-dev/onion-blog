@@ -1,0 +1,24 @@
+%include /etc/poc/tornet/client.conf
+
+User debian-tor
+DataDirectory /run/onion/tor-public
+Log notice file /run/onion/tor-public.log
+AvoidDiskWrites 1
+
+SocksPort 0
+ControlPort 127.0.0.1:9051
+CookieAuthentication 1
+CookieAuthFile /run/onion/tor-auth/tor-public.authcookie
+CookieAuthFileGroupReadable 0
+
+__VANGUARDS_LINE__
+
+HiddenServiceDir /run/onion/instance
+HiddenServicePort 80 127.0.0.1:8080
+HiddenServiceExportCircuitID haproxy
+__OB_INSTANCE_LINE__
+HiddenServiceNumIntroductionPoints 3
+HiddenServiceMaxStreams 10
+HiddenServiceMaxStreamsCloseCircuit 1
+__INTRO_DOS_BLOCK__
+__POW_QUEUE_BLOCK__

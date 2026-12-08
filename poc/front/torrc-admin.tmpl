@@ -1,0 +1,18 @@
+%include /etc/poc/tornet/client.conf
+
+User debian-tor
+DataDirectory /var/lib/poc/tor-admin
+Log notice file /run/onion/tor-admin.log
+
+SocksPort 0
+ControlPort 127.0.0.1:9152
+CookieAuthentication 1
+CookieAuthFile /run/onion/tor-auth/tor-admin.authcookie
+CookieAuthFileGroupReadable 0
+
+HiddenServiceDir /var/lib/poc/admin-onion
+HiddenServicePort 22 127.0.0.1:22
+
+# H1: ephemeral per-boot health onion key on tmpfs (never stored on disk).
+HiddenServiceDir /run/onion/health-onion
+HiddenServicePort 80 127.0.0.1:8081
